@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"src\/test\/java\/crudCrudTest\/DELETE[1:7]","start":1758479508624,"end":1758479510482,"title":"src\/test\/java\/crudCrudTest\/DELETE[1:7] 13:31:48.624-13:31:50.482 Crear y luego eliminar el recurso"},{"id":2,"group":1,"content":"src\/test\/java\/crudCrudTest\/GET[1:7]","start":1758479510945,"end":1758479512051,"title":"src\/test\/java\/crudCrudTest\/GET[1:7] 13:31:50.945-13:31:52.051 Crear y luego obtener el recurso"},{"id":3,"group":1,"content":"src\/test\/java\/crudCrudTest\/POST[1:8]","start":1758479512109,"end":1758479512666,"title":"src\/test\/java\/crudCrudTest\/POST[1:8] 13:31:52.109-13:31:52.666 Crear un nuevo recurso exitosamente"},{"id":4,"group":1,"content":"src\/test\/java\/crudCrudTest\/PUT[1:8]","start":1758479512759,"end":1758479513867,"title":"src\/test\/java\/crudCrudTest\/PUT[1:8] 13:31:52.759-13:31:53.867 Crear y luego actualizar con PUT","className":"failed"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>

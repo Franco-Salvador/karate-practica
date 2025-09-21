@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"src\/test\/java\/crudCrudTest\/DELETE[1:7]","start":1758480536864,"end":1758480538729,"title":"src\/test\/java\/crudCrudTest\/DELETE[1:7] 13:48:56.864-13:48:58.729 Crear y luego eliminar el recurso"},{"id":2,"group":1,"content":"src\/test\/java\/crudCrudTest\/FLUJOCOMPLETO[1:8]","start":1758480539192,"end":1758480539743,"title":"src\/test\/java\/crudCrudTest\/FLUJOCOMPLETO[1:8] 13:48:59.192-13:48:59.743 Crear, obtener, actualizar y eliminar un recurso con logs","className":"failed"},{"id":3,"group":1,"content":"src\/test\/java\/crudCrudTest\/GET[1:7]","start":1758480539898,"end":1758480541001,"title":"src\/test\/java\/crudCrudTest\/GET[1:7] 13:48:59.898-13:49:01.001 Crear y luego obtener el recurso"},{"id":4,"group":1,"content":"src\/test\/java\/crudCrudTest\/POST[1:8]","start":1758480541067,"end":1758480541616,"title":"src\/test\/java\/crudCrudTest\/POST[1:8] 13:49:01.067-13:49:01.616 Crear un nuevo recurso exitosamente"},{"id":5,"group":1,"content":"src\/test\/java\/crudCrudTest\/PUT[1:7]","start":1758480541648,"end":1758480543299,"title":"src\/test\/java\/crudCrudTest\/PUT[1:7] 13:49:01.648-13:49:03.299 Crear y luego actualizar con PUT"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>

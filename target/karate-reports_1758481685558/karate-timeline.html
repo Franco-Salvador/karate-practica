@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"src\/test\/java\/crudCrudTest\/DELETE[1:7]","start":1758481574788,"end":1758481576106,"title":"src\/test\/java\/crudCrudTest\/DELETE[1:7] 14:06:14.788-14:06:16.106 Crear y luego eliminar el recurso","className":"failed"},{"id":2,"group":1,"content":"src\/test\/java\/crudCrudTest\/FLUJOCOMPLETO[1:8]","start":1758481576643,"end":1758481577192,"title":"src\/test\/java\/crudCrudTest\/FLUJOCOMPLETO[1:8] 14:06:16.643-14:06:17.192 Crear, obtener, actualizar y eliminar un recurso","className":"failed"},{"id":3,"group":1,"content":"src\/test\/java\/crudCrudTest\/GET[1:7]","start":1758481577316,"end":1758481577861,"title":"src\/test\/java\/crudCrudTest\/GET[1:7] 14:06:17.316-14:06:17.861 Crear y luego obtener el recurso","className":"failed"},{"id":4,"group":1,"content":"src\/test\/java\/crudCrudTest\/POST[1:8]","start":1758481577973,"end":1758481578524,"title":"src\/test\/java\/crudCrudTest\/POST[1:8] 14:06:17.973-14:06:18.524 Crear un nuevo recurso exitosamente","className":"failed"},{"id":5,"group":1,"content":"src\/test\/java\/crudCrudTest\/PUT[1:7]","start":1758481578567,"end":1758481579109,"title":"src\/test\/java\/crudCrudTest\/PUT[1:7] 14:06:18.567-14:06:19.109 Crear y luego actualizar con PUT","className":"failed"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
